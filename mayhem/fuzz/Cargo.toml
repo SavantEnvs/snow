@@ -1,0 +1,34 @@
+[package]
+name = "snow-fuzz"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.snow]
+path = "../../"
+default-features = true
+
+# snow's own Cargo.toml requires curve25519-dalek "4.0.0-pre.2" (era-appropriate at
+# UPSTREAM). Cargo's caret matching for that requirement also admits later STABLE
+# 4.x releases (they aren't pre-release, so they satisfy >=4.0.0-pre.2, <5.0.0),
+# and those releases changed the Scalar/EdwardsBasepointTable API — pin the exact
+# pre-release version snow was written against so the build resolves period-correct.
+[dependencies.curve25519-dalek]
+version = "=4.0.0-pre.2"
+
+# Prevent cargo-fuzz from accidentally picking up profile.fuzz settings we don't have.
+[profile.release]
+opt-level = 3
+debug = true
+
+[[bin]]
+name = "params"
+path = "fuzz_targets/params.rs"
+test = false
+doc = false

@@ -1,0 +1,10 @@
+project: savantenvs/snow
+target: params-buggy-mhh-run-6
+
+# origin: https://app.mayhem.security/mayhemheroes/snow/params/6
+
+cmds:
+  - cmd: /mayhem/params
+    libfuzzer: true
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
